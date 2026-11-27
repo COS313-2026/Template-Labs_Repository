@@ -57,7 +57,7 @@ bash .devcontainer/setup_db.sh
 ### Verify Python is ready:
 Run this quick check in your terminal:
 ```bash
-python -c "import psycopg2, pandas, streamlit; print('Python data stack ready!')"
+python -c "import psycopg2, pandas, streamlit; print('Python data stack ready')"
 ```
 
 
