@@ -18,13 +18,14 @@ Pull the newly published Week 14 lab files down into your workspace. Run this co
 ```bash
 git pull template main --no-rebase --allow-unrelated-histories --no-edit
 ```
-> **What this does:** This safely merges the instructor's template updates into your personal workspace without overwriting your prior work. You should now see a brand new `week14/` folder containing:
 > - `lab_solutions.sql`: Server-side Stored Procedure starter file (`sp_restock_gear_inventory`).
 > - `lab_solutions.py`: Python data pipeline, parameterized queries, and procedure driver.
+> - `hw_solutions.sql`: Homework Stored Procedure & Trigger starter file.
+> - `hw_solutions.py`: Homework Python data pipeline and driver.
 > - `app.py`: Interactive Streamlit web dashboard application.
 > - `week14_transition.sql`: Database transition script initializing warehouse inventory tables and views.
 > - `CHEAT_SHEET.md`: Official reference guide (Data Dictionary, PL/pgSQL syntax, Python/Pandas, Streamlit, CLI matrix).
-> *(Note: Detailed lab/homework instructions and rubrics are posted on Moodle; homework starter files will be released separately after lab completion).*
+> *(Note: Detailed lab/homework instructions and rubrics are posted on Moodle).*
 
 ---
 
