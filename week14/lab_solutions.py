@@ -3,7 +3,8 @@ import pandas as pd
 import warnings
 
 # Suppress pandas UserWarning when using raw psycopg2 DBAPI connections
-warnings.filterwarnings("ignore", category=UserWarning, module="pandas")
+warnings.filterwarnings("ignore", message=".*pandas only supports SQLAlchemy connectable.*")
+
 
 # ------------------------------------------------------------------------------
 # Ticket 0: Environment Setup & Database Health Check
