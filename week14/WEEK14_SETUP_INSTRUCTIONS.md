@@ -47,11 +47,19 @@ psql -U admin -d sports_db -c "SELECT COUNT(*) AS total_items FROM equipment_inv
 
 ---
 
-## Step 4: Verify Python Dependencies
-Ensure that the required Python data engineering and dashboard libraries are installed in your Codespace container. Run:
+## Step 4: Verify or Install Python Environment
+If you are working in an existing Codespace that was created before Python was added to the base image, run our automated setup script to provision Python, pip, and all required libraries:
 ```bash
-pip install streamlit psycopg2-binary pandas
+bash .devcontainer/setup_db.sh
 ```
+*(If your container was freshly rebuilt or already has Python installed, simply verify your libraries with `pip install streamlit psycopg2-binary pandas`)*.
+
+### Verify Python is ready:
+Run this quick check in your terminal:
+```bash
+python -c "import psycopg2, pandas, streamlit; print('Python data stack ready!')"
+```
+
 
 ---
 

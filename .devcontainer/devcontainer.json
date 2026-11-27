@@ -5,14 +5,23 @@
     "workspaceFolder": "/workspace",
     "forwardPorts": [
         5432,
-        27017
+        27017,
+        8501
     ],
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit Operations Dashboard",
+            "onAutoForward": "openBrowser"
+        }
+    },
     "customizations": {
         "vscode": {
             "extensions": [
                 "mtxr.sqltools",
                 "mtxr.sqltools-driver-pg",
-                "mongodb.mongodb-vscode"
+                "mongodb.mongodb-vscode",
+                "ms-python.python",
+                "ms-python.vscode-pylance"
             ]
         }
     },
