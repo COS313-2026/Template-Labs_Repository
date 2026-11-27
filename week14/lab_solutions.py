@@ -1,5 +1,9 @@
 import psycopg2
 import pandas as pd
+import warnings
+
+# Suppress pandas UserWarning when using raw psycopg2 DBAPI connections
+warnings.filterwarnings("ignore", category=UserWarning, module="pandas")
 
 # ------------------------------------------------------------------------------
 # Ticket 0: Environment Setup & Database Health Check
@@ -156,6 +160,8 @@ if __name__ == "__main__":
         if df_u10 is not None:
             print(f"Loaded {len(df_u10)} rows for division U10.")
             print(df_u10.head(4))
+        else:
+            print("[INFO] Ticket 1 not yet implemented (load_manifest_data returned None).")
         
         print("\n--- Testing Ticket 1: Adversarial SQLi Probe ---")
         df_probe = load_manifest_data(conn, "U10' OR '1'='1")
@@ -163,11 +169,21 @@ if __name__ == "__main__":
             print(f"Rows returned by SQLi probe string: {len(df_probe)}")
             
         print("\n--- Testing Ticket 2: Stored Procedure Call ---")
+        stock_before = verify_inventory_stock(conn, "Cleats", "XL")
         print("Stock before restock:")
-        print(verify_inventory_stock(conn, "Cleats", "XL"))
+        print(stock_before)
+        
         restock_inventory_batch(conn, "Cleats", "XL", 250)
+        
+        stock_after = verify_inventory_stock(conn, "Cleats", "XL")
         print("Stock after restock:")
-        print(verify_inventory_stock(conn, "Cleats", "XL"))
+        print(stock_after)
+        
+        if stock_after.iloc[0]["stock_quantity"] > stock_before.iloc[0]["stock_quantity"]:
+            print(f"[SUCCESS] Cleats (XL) stock successfully updated from {stock_before.iloc[0]['stock_quantity']} to {stock_after.iloc[0]['stock_quantity']}!")
+        else:
+            print("[INFO] Ticket 2 not yet implemented or procedure not yet called.")
+
         
         # Optional: Reset stock back to 500 baseline if you want to re-run your test:
         # with conn.cursor() as cur:

@@ -7,6 +7,8 @@ import sys
 import os
 import streamlit as st
 import pandas as pd
+import warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="pandas")
 
 # Ensure week14 directory is on sys.path regardless of execution CWD
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
