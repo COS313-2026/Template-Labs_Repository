@@ -19,13 +19,12 @@ Pull the newly published Week 14 lab files down into your workspace. Run this co
 git pull template main --no-rebase --allow-unrelated-histories --no-edit
 ```
 > **What this does:** This safely merges the instructor's template updates into your personal workspace without overwriting your prior work. You should now see a brand new `week14/` folder containing:
-> - `IN_CLASS_LAB.md`: Complete lab instructions, tickets, reflection prompts, and rubric.
 > - `lab_solutions.sql`: Server-side Stored Procedure starter file (`sp_restock_gear_inventory`).
 > - `lab_solutions.py`: Python data pipeline, parameterized queries, and procedure driver.
 > - `app.py`: Interactive Streamlit web dashboard application.
 > - `week14_transition.sql`: Database transition script initializing warehouse inventory tables and views.
 > - `CHEAT_SHEET.md`: Official reference guide (Data Dictionary, PL/pgSQL syntax, Python/Pandas, Streamlit, CLI matrix).
-> *(Note: Homework files will be released separately after lab completion).*
+> *(Note: Detailed lab/homework instructions and rubrics are posted on Moodle; homework starter files will be released separately after lab completion).*
 
 ---
 
@@ -65,7 +64,7 @@ python -c "import psycopg2, pandas, streamlit; print('Python data stack ready')"
 
 ## Step 5: Ready for the Lab!
 You are now ready to begin:
-1. **Lab Guide:** Open `week14/IN_CLASS_LAB.md` and read through Ticket 0, Ticket 1, and Ticket 2.
+1. **Lab Guide:** Follow the tickets and diagnostic prompts in your assignment handout on Moodle.
 2. **SQL Authoring:** Author your stored procedure in `week14/lab_solutions.sql`.
 3. **Python Development:** Implement your data functions and reflection answers in `week14/lab_solutions.py`.
 4. **Standalone Testing:** Test your code at any time without running the web server:
@@ -78,3 +77,21 @@ You are now ready to begin:
    ```
    *(Codespaces will display a popup on port `8501`; click **"Open in Browser"**).*
 6. **Syntax Reference:** Keep `week14/CHEAT_SHEET.md` open alongside your code for data schemas and PL/pgSQL syntax blueprints.
+
+---
+
+## Step 6: Generating Output for Submission
+
+When you have completed your tickets and reflection answers, generate your final submission output log from your terminal:
+
+```bash
+python week14/lab_solutions.py > week14/lab_output.txt
+```
+
+Verify the contents with `cat week14/lab_output.txt` to confirm that all checks passed with zero errors.
+
+Submit the following files to Moodle:
+- `week14/lab_solutions.sql`
+- `week14/lab_solutions.py`
+- `week14/lab_output.txt`
+
