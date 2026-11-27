@@ -90,9 +90,7 @@ def restock_inventory_batch(conn, gear_item, gear_size, quantity):
 
 def verify_inventory_stock(conn, gear_item, gear_size):
     """
-    Ticket 2 Verification Helper: Pre-provided helper function to inspect stock via Python.
-    (NOTE: As instructed in IN_CLASS_LAB.md Step 2, your primary verification should be done
-    via an 'old fashioned' query directly against PostgreSQL using your preferred database tool!)
+    Ticket 2 Verification Helper: Queries equipment_inventory to inspect physical stock on PostgreSQL.
     """
     query = """
     SELECT gear_item, gear_size, stock_quantity, last_restocked_at
