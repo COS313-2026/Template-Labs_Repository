@@ -62,13 +62,13 @@ def load_manifest_data(conn, selected_age_group):
 
 
 # [DIAGNOSTIC REFLECTION 1]
-# 1. Observable Behavior & Protocol Separation: What records were displayed on your screen when
+# 1. What records were displayed on your screen when
 #    you submitted the test string "U10' OR '1'='1"? Why did the database engine treat this input
 #    as a literal search value rather than evaluating the "OR '1'='1'" boolean logic?
 # Answer:
 # 
 
-# 2. Code vs. Data: How does the PostgreSQL query engine differentiate between SQL command
+# 2. How does the PostgreSQL query engine differentiate between SQL command
 #    syntax and literal user data when using parameter placeholders (%s)?
 # Answer:
 # 
@@ -101,14 +101,14 @@ def verify_inventory_stock(conn, gear_item, gear_size):
 
 
 # [DIAGNOSTIC REFLECTION 2]
-# 1. The Network Round-Trip Tax: If an analyst had attempted this restock by pulling 250
+# 1. If an analyst had attempted this restock by pulling 250
 #    individual records to Python and executing 250 separate update statements over a 10 ms
 #    cloud network link, how much total network waiting time would occur? How many network
 #    round trips occurred when calling sp_restock_gear_inventory?
 # Answer:
 # 
 
-# 2. Concurrency & Atomicity: Why is executing restock logic inside a server-side Stored
+# 2. Why is executing restock logic inside a server-side Stored
 #    Procedure safer during concurrent ticket purchases than running the math locally in Python?
 # Answer:
 # 

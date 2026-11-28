@@ -109,8 +109,7 @@ def execute_restock_and_audit(conn, gear_item, gear_size, quantity, authorized_b
 # Task 4: Architectural Reflection (Where Should Logic Live?)
 # ------------------------------------------------------------------------------
 # [DIAGNOSTIC REFLECTION 4]
-# 1. Where Should Calculations Run? (Database vs. Python):
-#    In real-world software and data engineering, you have to decide whether calculations
+# 1. In real-world software and data engineering, you have to decide whether calculations
 #    should run directly inside the database (using SQL or Stored Procedures) or outside
 #    in your application code (using Python).
 #    A. When does it make more sense to run calculations directly inside the database?
@@ -121,8 +120,7 @@ def execute_restock_and_audit(conn, gear_item, gear_size, quantity, authorized_b
 # Answer:
 # 
 
-# 2. Enforcing Rules: Database Triggers vs. Application Code:
-#    In Task 3, you created an automated database Trigger that records an audit log
+# 2. In Task 3, you created an automated database Trigger that records an audit log
 #    whenever inventory stock changes.
 #    A. Why is using an automated database Trigger safer and more reliable than simply
 #       having your Python script insert the audit log after making an update?
