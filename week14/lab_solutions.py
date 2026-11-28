@@ -62,14 +62,14 @@ def load_manifest_data(conn, selected_age_group):
 
 
 # [DIAGNOSTIC REFLECTION 1]
-# 1. What records were displayed on your screen when
-#    you submitted the test string "U10' OR '1'='1"? Why did the database engine treat this input
-#    as a literal search value rather than evaluating the "OR '1'='1'" boolean logic?
+# 1. What records were displayed on your screen when you tested the input "U10' OR '1'='1'"?
+#    Why did PostgreSQL return this result instead of all records in the table?
 # Answer:
 # 
 
-# 2. How does the PostgreSQL query engine differentiate between SQL command
-#    syntax and literal user data when using parameter placeholders (%s)?
+# 2. If load_manifest_data() had been written using a Python f-string
+#    (f"... WHERE age_group = '{selected_age_group}'"), what exact SQL query would have been sent
+#    to PostgreSQL, and what data would have leaked to the user?
 # Answer:
 # 
 
