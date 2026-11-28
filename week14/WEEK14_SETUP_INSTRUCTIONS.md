@@ -1,6 +1,6 @@
 # Week 14: Pulling the Lab Template & Environment Setup
 
-Welcome to Week 14! This week we transition from command-line queries to building an interactive executive **Operations Dashboard** using **Python, Pandas, and Streamlit**, authoring compiled server-side **Stored Procedures** in PL/pgSQL, defending against SQL injection attacks, and observing physical database state changes on disk.
+Welcome to Week 14! This week we transition from command-line queries to building database applications with **Python, psycopg2, and Pandas**, authoring compiled server-side **Stored Procedures** in PL/pgSQL, defending against SQL injection attacks, and observing physical database state changes on disk.
 
 Before beginning today's lab, pull the latest files from the class template repository, run the Week 14 transition script to initialize your warehouse inventory tables, and verify your Python environment.
 
@@ -22,9 +22,8 @@ git pull template main --no-rebase --allow-unrelated-histories --no-edit
 > - `lab_solutions.py`: Python data pipeline, parameterized queries, and procedure driver.
 > - `hw_solutions.sql`: Homework Stored Procedure & Trigger starter file.
 > - `hw_solutions.py`: Homework Python data pipeline and driver.
-> - `app.py`: Interactive Streamlit web dashboard application.
 > - `week14_transition.sql`: Database transition script initializing warehouse inventory tables and views.
-> - `CHEAT_SHEET.md`: Official reference guide (Data Dictionary, PL/pgSQL syntax, Python/Pandas, Streamlit, CLI matrix).
+> - `CHEAT_SHEET.md`: Official reference guide (Data Dictionary, PL/pgSQL syntax, Python/Pandas, CLI matrix).
 > *(Note: Detailed lab/homework instructions and rubrics are posted on Moodle).*
 
 ---
@@ -52,12 +51,12 @@ If you are working in an existing Codespace that was created before Python was a
 ```bash
 bash .devcontainer/setup_db.sh
 ```
-*(If your container was freshly rebuilt or already has Python installed, simply verify your libraries with `pip install streamlit psycopg2-binary pandas`)*.
+*(If your container was freshly rebuilt or already has Python installed, simply verify your libraries with `pip install psycopg2-binary pandas`)*.
 
 ### Verify Python is ready:
 Run this quick check in your terminal:
 ```bash
-python -c "import psycopg2, pandas, streamlit; print('Python data stack ready')"
+python -c "import psycopg2, pandas; print('Python data stack ready')"
 ```
 
 
@@ -68,16 +67,11 @@ You are now ready to begin:
 1. **Lab Guide:** Follow the tickets and diagnostic prompts in your assignment handout on Moodle.
 2. **SQL Authoring:** Author your stored procedure in `week14/lab_solutions.sql`.
 3. **Python Development:** Implement your data functions and reflection answers in `week14/lab_solutions.py`.
-4. **Standalone Testing:** Test your code at any time without running the web server:
+4. **Standalone Testing:** Test your code at any time without running a separate server:
    ```bash
    python week14/lab_solutions.py
    ```
-5. **Interactive Web Dashboard:** Launch the live browser dashboard:
-   ```bash
-   streamlit run week14/app.py
-   ```
-   *(Codespaces will display a popup on port `8501`; click **"Open in Browser"**).*
-6. **Syntax Reference:** Keep `week14/CHEAT_SHEET.md` open alongside your code for data schemas and PL/pgSQL syntax blueprints.
+5. **Syntax Reference:** Keep `week14/CHEAT_SHEET.md` open alongside your code for data schemas and PL/pgSQL syntax blueprints.
 
 ---
 

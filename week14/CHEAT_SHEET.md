@@ -1,7 +1,7 @@
 # COS313: Week 14 Reference & Cheat Sheet
-## Application Integration, Stored Procedures & Interactive Dashboards
+## Application Integration, Stored Procedures & Transaction Control
 
-This reference sheet serves as your official guide for **Week 14 (Lab & Homework)**. It provides the target Data Dictionary for equipment operations, PL/pgSQL stored procedure templates, Python/Pandas database integration patterns, and Streamlit dashboard syntax.
+This reference sheet serves as your official guide for **Week 14 (Lab & Homework)**. It provides the target Data Dictionary for equipment operations, PL/pgSQL stored procedure templates, and Python/Pandas database integration patterns.
 
 ---
 
@@ -292,53 +292,7 @@ except psycopg2.Error as err:
 
 ---
 
-## 4. Streamlit Dashboard Syntax Quick Reference
-
-### Running a Streamlit Application:
-In your terminal:
-```bash
-streamlit run app.py
-```
-
-### Core UI Component Snippets:
-
-```python
-import streamlit as st
-import pandas as pd
-
-# 1. Page Title & Headers
-st.title("Operations Dashboard")
-st.subheader("Inventory & Dispatch Monitor")
-
-# 2. Interactive Selection Dropdowns
-selected_status = st.selectbox(
-    label="Filter by Ticket Status:",
-    options=["open", "assigned", "in_repair", "closed"]
-)
-
-# 3. Key Performance Metric Cards (Large numbers)
-total_count = len(df)
-st.metric(label="Active Tickets", value=total_count)
-
-# 4. Interactive Data Table Display
-st.dataframe(df, use_container_width=True)
-
-# 5. Interactive Action Buttons
-if st.button("Dispatch Emergency Crew"):
-    # Perform database mutation or procedure call here
-    st.success("Crew dispatched successfully!")
-    st.rerun()  # Forces dashboard to re-query and refresh live table
-
-# 6. Performance Caching (Protect database from repeated identical queries)
-@st.cache_data(ttl=60)
-def fetch_cached_report(status_param):
-    conn = get_db_connection()
-    return pd.read_sql("SELECT * FROM facility_maintenance_tickets WHERE status = %s;", conn, params=[status_param])
-```
-
----
-
-## 5. GitHub Codespaces & CLI Command Quick Reference
+## 4. GitHub Codespaces & CLI Command Quick Reference
 
 This centralized cheat sheet matrix summarizes all terminal commands, compilation helpers, test runners, and troubleshooting steps:
 
@@ -347,11 +301,9 @@ This centralized cheat sheet matrix summarizes all terminal commands, compilatio
 | Action / Operation | Terminal Command | Notes / Instructions |
 | :--- | :--- | :--- |
 | **Open/Close Terminal** | `Ctrl + \`` or `Ctrl + ~` (Win/Linux) / `Cmd + \`` (macOS) | Opens integrated bash terminal in Codespaces |
-| **Verify Python Dependencies** | `pip install psycopg2-binary pandas streamlit` | Ensure packages are active in current virtual environment |
+| **Verify Python Dependencies** | `pip install psycopg2-binary pandas` | Ensure packages are active in current virtual environment |
 | **Test Lab Script (Standalone)** | `python week14/lab_solutions.py` | Auto-compiles `lab_solutions.sql` & runs all lab tests |
 | **Test Homework Script (Standalone)** | `python week14/hw_solutions.py` | Auto-compiles `hw_solutions.sql` & runs all HW tests |
-| **Launch Streamlit Dashboard** | `streamlit run week14/app.py` | Detects port `8501`; click "Open in Browser" |
-| **Stop Streamlit Dashboard** | Press `Ctrl + C` in terminal | Safely terminates background web server process |
 | **Direct Database Queries** | Use Codespaces Database Extension or SQL editor | Connects to `sports_db` on port `5432` (user: `admin`) |
 
 ### Common Error Triage & Recovery:
@@ -360,6 +312,7 @@ This centralized cheat sheet matrix summarizes all terminal commands, compilatio
 | :--- | :--- | :--- |
 | **`InFailedSqlTransaction`** | A preceding query or invariant failed within a transaction block. | Call `conn.rollback()` before issuing any subsequent queries on that connection. |
 | **`UndefinedFunction`** | Stored procedure or function name is misspelled or not yet compiled. | Verify spelling, or run `python week14/lab_solutions.py` / `python week14/hw_solutions.py` to auto-deploy your SQL. |
-| **`ModuleNotFoundError`** | Python library not installed in active terminal session. | Run `pip install streamlit psycopg2-binary pandas`. |
+| **`ModuleNotFoundError`** | Python library not installed in active terminal session. | Run `pip install psycopg2-binary pandas`. |
 | **`KeyError` (in Pandas)** | Column name requested does not exist in query projection. | Check exact spelling and casing against Section 1 Data Dictionary above. |
+
 
